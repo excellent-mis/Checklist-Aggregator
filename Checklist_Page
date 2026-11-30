@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboards</title>
+<style>
+  html,body{margin:0;height:100%;font-family:Arial,sans-serif}
+  .tabs{display:flex;background:#1a3c6e;height:48px}
+  .tabs button{flex:1;border:0;background:none;color:#fff;font-size:15px;cursor:pointer}
+  .tabs button.active{background:#fff;color:#1a3c6e;font-weight:bold}
+  iframe{display:none;width:100%;height:calc(100% - 48px);border:0}
+  iframe.active{display:block}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="active" onclick="show(0)">Non-Daily</button>
+  <button onclick="show(1)">Daily</button>
+</div>
+
+<iframe class="active" frameborder="0" allowfullscreen
+  src="https://datastudio.google.com/embed/reporting/a36ca0fb-9d0f-4a5f-81c3-49a4272f1be1/page/page_12345"
+  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+
+<iframe frameborder="0" allowfullscreen
+  src="https://datastudio.google.com/embed/reporting/b6aa9ebe-dbd6-42ee-9f2c-a9aa508c5a5a/page/FGBEG"
+  sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+
+<script>
+function show(i){
+  document.querySelectorAll('iframe').forEach((f,n)=>f.classList.toggle('active',n===i));
+  document.querySelectorAll('.tabs button').forEach((b,n)=>b.classList.toggle('active',n===i));
+}
+</script>
+</body>
+</html>
